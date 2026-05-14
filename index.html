@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Controle de Estoque | Versão Simples</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #eef2f5;
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      padding: 2rem 1rem;
+      color: #1e2a3a;
+    }
+
+    .app-container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 24px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+      border: 1px solid #dce4ec;
+    }
+
+    .simple-header {
+      background: #f8fafc;
+      padding: 1.2rem 1.5rem;
+      border-bottom: 2px solid #cbd5e1;
+      text-align: center;
+    }
+
+    .simple-header h1 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #0f3b2c;
+      letter-spacing: -0.2px;
+    }
+
+    .simple-header h1 i {
+      color: #2c7a4d;
+      margin-right: 8px;
+    }
+
+    .sub {
+      font-size: 0.75rem;
+      color: #5b6e8c;
+      margin-top: 6px;
+    }
+
+    .tabs-simple {
+      display: flex;
+      background: #f1f5f9;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .tab-btn {
+      flex: 1;
+      background: transparent;
+      border: none;
+      padding: 12px 0;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+      transition: 0.2s;
+      font-family: inherit;
+    }
+
+    .tab-btn.active {
+      background: white;
+      color: #2c7a4d;
+      border-bottom: 3px solid #2c7a4d;
+    }
+
+    .panel {
+      display: none;
+      padding: 1.8rem;
+      background: white;
+    }
+
+    .panel.active-panel {
+      display: block;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #2c3e50;
+      margin-bottom: 5px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      color: #1e293b;
+      transition: 0.2s;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #2c7a4d;
+      box-shadow: 0 0 0 2px rgba(44, 122, 77, 0.2);
+    }
+
+    .button-group {
+      display: flex;
+      gap: 12px;
+      margin-top: 1.5rem;
+    }
+
+    .btn-primary {
+      flex: 2;
+      background: #2c7a4d;
+      border: none;
+      padding: 0.8rem;
+      border-radius: 40px;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 0.9rem;
+    }
+
+    .btn-secondary {
+      flex: 1;
+      background: #94a3b8;
+      border: none;
+      padding: 0.8rem;
+      border-radius: 40px;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover { background: #1f6840; }
+    .btn-secondary:hover { background: #7c8ba0; }
+
+    /* Botões do histórico */
+    .history-header-buttons {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 1rem;
+    }
+    .btn-clear-history {
+      background: #ef4444;
+      color: white;
+      border: none;
+      padding: 0.6rem 1rem;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      flex: 1;
+      transition: 0.2s;
+      font-size: 0.85rem;
+    }
+    .btn-clear-history:hover {
+      background: #dc2626;
+    }
+    .btn-share-history {
+      background: #3b82f6;
+      color: white;
+      border: none;
+      padding: 0.6rem 1rem;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      flex: 1;
+      transition: 0.2s;
+      font-size: 0.85rem;
+    }
+    .btn-share-history:hover {
+      background: #2563eb;
+    }
+
+    .stock-card {
+      background: #fefefe;
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+
+    .product-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .product-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .stock-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 40px;
+      background: #dcfce7;
+      color: #166534;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .stock-badge.out {
+      background: #ffe4e2;
+      color: #b91c1c;
+    }
+
+    .product-detail {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 1rem;
+      margin: 10px 0 8px;
+      font-size: 0.85rem;
+      color: #334155;
+    }
+
+    .qty-wrapper {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #f1f5f9;
+      padding: 4px 12px;
+      border-radius: 40px;
+    }
+    .qty-number {
+      font-weight: 800;
+      font-size: 1rem;
+      color: #0f3b2c;
+    }
+    .edit-qty-icon {
+      background: none;
+      border: none;
+      color: #3b82f6;
+      cursor: pointer;
+      font-size: 0.9rem;
+      padding: 4px;
+      border-radius: 30px;
+      transition: 0.1s;
+    }
+    .edit-qty-icon:hover {
+      background: #e2e8f0;
+      transform: scale(1.05);
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .btn-plus {
+      background: #2c7a4d;
+      border: none;
+      padding: 8px;
+      border-radius: 40px;
+      font-weight: bold;
+      color: white;
+      flex: 1;
+      cursor: pointer;
+    }
+    .btn-minus {
+      background: #dc2626;
+      border: none;
+      padding: 8px;
+      border-radius: 40px;
+      font-weight: bold;
+      color: white;
+      flex: 1;
+      cursor: pointer;
+    }
+    .btn-plus:hover, .btn-minus:hover {
+      filter: brightness(0.96);
+    }
+
+    .history-list {
+      max-height: 500px;
+      overflow-y: auto;
+    }
+    .history-item {
+      background: #f8fafc;
+      border-left: 4px solid #2c7a4d;
+      padding: 0.7rem 1rem;
+      margin-bottom: 10px;
+      border-radius: 14px;
+      font-size: 0.85rem;
+    }
+    .history-type {
+      font-weight: 700;
+      color: #2c7a4d;
+      text-transform: uppercase;
+    }
+    .history-item small {
+      color: #5b6e8c;
+      display: block;
+      margin-top: 5px;
+    }
+
+    /* MODAL (aba para edição de saída) */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      visibility: hidden;
+      opacity: 0;
+      transition: 0.2s;
+    }
+    .modal-overlay.active {
+      visibility: visible;
+      opacity: 1;
+    }
+    .modal-container {
+      background: white;
+      width: 90%;
+      max-width: 400px;
+      border-radius: 28px;
+      padding: 1.5rem;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.3);
+      text-align: center;
+    }
+    .modal-container h3 {
+      margin-bottom: 1rem;
+      color: #1e293b;
+    }
+    .modal-container input {
+      margin: 1rem 0;
+      width: 100%;
+    }
+    .modal-buttons {
+      display: flex;
+      gap: 12px;
+      margin-top: 0.5rem;
+    }
+    .modal-buttons button {
+      flex: 1;
+      padding: 0.7rem;
+      border-radius: 40px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-confirm {
+      background: #dc2626;
+      color: white;
+    }
+    .btn-cancel {
+      background: #cbd5e1;
+      color: #1e293b;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-container">
+  <div class="simple-header">
+    <h1><i class="fas fa-boxes"></i> Meu Estoque</h1>
+    <div class="sub">controle simples · movimentações diretas</div>
+  </div>
+
+  <div class="tabs-simple">
+    <button class="tab-btn active" data-tab="0"><i class="fas fa-plus-circle"></i> Adicionar</button>
+    <button class="tab-btn" data-tab="1"><i class="fas fa-archive"></i> Estoque</button>
+    <button class="tab-btn" data-tab="2"><i class="fas fa-history"></i> Histórico</button>
+  </div>
+
+  <div class="panel active-panel" data-panel="0">
+    <div class="form-group">
+      <label><i class="fas fa-tag"></i> Nome do produto</label>
+      <input type="text" id="nomeProduto" placeholder="Ex: Papel A4, Caneta..." autocomplete="off">
+    </div>
+    <div class="form-group">
+      <label><i class="fas fa-cubes"></i> Quantidade inicial</label>
+      <input type="number" id="quantidadeProduto" placeholder="0" value="1">
+    </div>
+    <div class="form-group">
+      <label><i class="fas fa-folder"></i> Categoria</label>
+      <!-- Select com todas as categorias solicitadas -->
+      <select id="categoriaProduto">
+        <option value="Limpeza e Higiene">Limpeza e Higiene</option>
+        <option value="Saúde e Farmácia">Saúde e Farmácia</option>
+        <option value="Vestuário e Acessório">Vestuário e Acessório</option>
+        <option value="Eletrônico e Tecnologia">Eletrônico e Tecnologia</option>
+        <option value="Utilidades Doméstica">Utilidades Doméstica</option>
+        <option value="Ferramenta e Construção">Ferramenta e Construção</option>
+        <option value="Automotivo">Automotivo</option>
+        <option value="Pet Shop">Pet Shop</option>
+        <option value="Papelaria e Escritório" selected>Papelaria e Escritório</option>
+        <option value="Bebidas">Bebidas</option>
+        <option value="Alimentação">Alimentação</option>
+        <option value="Hortifruti">Hortifruti</option>
+        <option value="Açougue">Açougue</option>
+        <option value="Material Elétrico">Material Elétrico</option>
+        <option value="Agronegócio">Agronegócio</option>
+      </select>
+    </div>
+    <div class="button-group">
+      <button class="btn-primary" id="btnAdicionar"><i class="fas fa-save"></i> Adicionar</button>
+      <button class="btn-secondary" id="btnLimparCampos"><i class="fas fa-eraser"></i> Limpar</button>
+    </div>
+  </div>
+
+  <div class="panel" data-panel="1">
+    <div id="estoqueContainer" style="display: flex; flex-direction: column; gap: 12px;"></div>
+  </div>
+
+  <div class="panel" data-panel="2">
+    <div class="history-header-buttons">
+      <button id="btnLimparHistorico" class="btn-clear-history"><i class="fas fa-trash-alt"></i> Limpar Histórico</button>
+      <button id="btnCompartilharHistorico" class="btn-share-history"><i class="fas fa-share-alt"></i> Compartilhar</button>
+    </div>
+    <div id="historicoContainer" class="history-list"></div>
+  </div>
+</div>
+
+<!-- MODAL PARA EDIÇÃO DE SAÍDA (lápis) -->
+<div id="modalSaida" class="modal-overlay">
+  <div class="modal-container">
+    <h3><i class="fas fa-pencil-alt"></i> Editar saída</h3>
+    <p id="modalProdutoNome" style="font-weight: 600; color:#0f3b2c;"></p>
+    <input type="number" id="modalQuantidade" placeholder="Quantidade a retirar" min="1" value="1">
+    <div class="modal-buttons">
+      <button class="btn-confirm" id="confirmarSaida">Confirmar saída</button>
+      <button class="btn-cancel" id="cancelarSaida">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ========== DADOS ==========
+  let estoque = JSON.parse(localStorage.getItem('estoque_simples')) || [];
+  let historico = JSON.parse(localStorage.getItem('historico_simples')) || [];
+
+  // Elementos DOM
+  const nomeInput = document.getElementById('nomeProduto');
+  const qtdInput = document.getElementById('quantidadeProduto');
+  const catSelect = document.getElementById('categoriaProduto');
+  const btnAdicionar = document.getElementById('btnAdicionar');
+  const btnLimpar = document.getElementById('btnLimparCampos');
+  const btnLimparHistorico = document.getElementById('btnLimparHistorico');
+  const btnCompartilharHistorico = document.getElementById('btnCompartilharHistorico');
+  const estoqueDiv = document.getElementById('estoqueContainer');
+  const historicoDiv = document.getElementById('historicoContainer');
+
+  // Modal
+  const modal = document.getElementById('modalSaida');
+  const modalProdutoNome = document.getElementById('modalProdutoNome');
+  const modalQuantidade = document.getElementById('modalQuantidade');
+  const confirmarBtn = document.getElementById('confirmarSaida');
+  const cancelarBtn = document.getElementById('cancelarSaida');
+  let produtoIndexAtual = null;
+
+  // Controle de abas
+  const tabsBtns = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.panel');
+
+  function salvarDados() {
+    localStorage.setItem('estoque_simples', JSON.stringify(estoque));
+    localStorage.setItem('historico_simples', JSON.stringify(historico));
+  }
+
+  function adicionarHistorico(tipo, nome, qtd) {
+    historico.unshift({
+      tipo: tipo,
+      nome: nome,
+      qtd: qtd,
+      data: new Date().toLocaleString('pt-BR')
+    });
+    if (historico.length > 200) historico.pop();
+    salvarDados();
+  }
+
+  function alterarQuantidade(index, delta, perguntar = true) {
+    const produto = estoque[index];
+    if (!produto) return;
+
+    let novaQtd = produto.qtd + delta;
+    if (novaQtd < 0) {
+      alert(`❌ Estoque insuficiente para retirar ${Math.abs(delta)} unidade(s) de "${produto.nome}".`);
+      return false;
+    }
+
+    let confirmado = true;
+    if (perguntar && delta < 0) {
+      confirmado = confirm(`⚠️ Tem certeza que deseja remover ${Math.abs(delta)} unidade(s) de "${produto.nome}"?`);
+    }
+    if (!confirmado) return false;
+
+    produto.qtd = novaQtd;
+    const tipoMov = delta > 0 ? 'Entrada' : 'Saída';
+    adicionarHistorico(tipoMov, produto.nome, Math.abs(delta));
+    salvarDados();
+    renderizarEstoque();
+    renderizarHistorico();
+    return true;
+  }
+
+  function abrirModalEdicao(index) {
+    const produto = estoque[index];
+    if (!produto) return;
+    produtoIndexAtual = index;
+    modalProdutoNome.innerText = `${produto.nome} (estoque atual: ${produto.qtd})`;
+    modalQuantidade.value = 1;
+    modal.classList.add('active');
+  }
+
+  function fecharModal() {
+    modal.classList.remove('active');
+    produtoIndexAtual = null;
+  }
+
+  function confirmarSaidaModal() {
+    if (produtoIndexAtual === null) return;
+    const produto = estoque[produtoIndexAtual];
+    if (!produto) {
+      fecharModal();
+      return;
+    }
+
+    let qtdRemover = parseInt(modalQuantidade.value);
+    if (isNaN(qtdRemover) || qtdRemover <= 0) {
+      alert("Digite uma quantidade válida maior que zero.");
+      return;
+    }
+
+    if (produto.qtd - qtdRemover < 0) {
+      alert(`❌ Não é possível retirar ${qtdRemover} unidades. Estoque atual é ${produto.qtd}.`);
+      return;
+    }
+
+    const confirmado = confirm(`⚠️ CONFIRMAR SAÍDA: Retirar ${qtdRemover} unidade(s) de "${produto.nome}"?\nEstoque passará de ${produto.qtd} para ${produto.qtd - qtdRemover}.`);
+    if (!confirmado) return;
+
+    produto.qtd -= qtdRemover;
+    adicionarHistorico('Saída', produto.nome, qtdRemover);
+    salvarDados();
+    renderizarEstoque();
+    renderizarHistorico();
+    fecharModal();
+  }
+
+  function limparHistorico() {
+    if (historico.length === 0) {
+      alert("O histórico já está vazio.");
+      return;
+    }
+    const confirmado = confirm("⚠️ ATENÇÃO: Isso apagará todo o histórico de movimentações. Esta ação não pode ser desfeita. Deseja continuar?");
+    if (confirmado) {
+      historico = [];
+      salvarDados();
+      renderizarHistorico();
+      alert("✅ Histórico limpo com sucesso!");
+    }
+  }
+
+  function compartilharHistorico() {
+    if (historico.length === 0) {
+      alert("Nenhum movimento para compartilhar.");
+      return;
+    }
+    let texto = "📋 HISTÓRICO DE MOVIMENTAÇÕES\n\n";
+    historico.forEach(item => {
+      texto += `${item.tipo.toUpperCase()} - ${item.nome} (${item.qtd} unidade${item.qtd !== 1 ? 's' : ''}) em ${item.data}\n`;
+    });
+    // Tentar usar Web Share API
+    if (navigator.share) {
+      navigator.share({
+        title: 'Meu Estoque - Histórico',
+        text: texto
+      }).catch(err => {
+        if (err.name !== 'AbortError') {
+          copiarTexto(texto);
+        }
+      });
+    } else {
+      copiarTexto(texto);
+    }
+  }
+
+  function copiarTexto(texto) {
+    navigator.clipboard.writeText(texto).then(() => {
+      alert("✅ Histórico copiado para a área de transferência! Você pode colar em qualquer lugar.");
+    }).catch(() => {
+      alert("❌ Não foi possível copiar. Tente manualmente.");
+    });
+  }
+
+  function renderizarEstoque() {
+    if (!estoqueDiv) return;
+    if (estoque.length === 0) {
+      estoqueDiv.innerHTML = `<div style="text-align:center; padding:2rem; background:#f9f9fc; border-radius: 24px;">📦 Nenhum produto cadastrado. Vá em "Adicionar".</div>`;
+      return;
+    }
+
+    let html = '';
+    estoque.forEach((prod, idx) => {
+      const quantidade = prod.qtd;
+      const temEstoque = quantidade > 0;
+      const badgeClass = temEstoque ? 'stock-badge' : 'stock-badge out';
+      const badgeTexto = temEstoque ? '✅ EM ESTOQUE' : '❌ FORA DE ESTOQUE';
+
+      html += `
+        <div class="stock-card">
+          <div class="product-header">
+            <span class="product-name">${escapeHtml(prod.nome)}</span>
+            <span class="${badgeClass}">${badgeTexto}</span>
+          </div>
+          <div class="product-detail">
+            <span><i class="fas fa-folder-open"></i> ${escapeHtml(prod.categoria) || 'Sem categoria'}</span>
+            <div class="qty-wrapper">
+              <i class="fas fa-box"></i> <span class="qty-number">${quantidade}</span> un.
+              <button class="edit-qty-icon" data-index="${idx}" title="Editar saída (abate personalizado)">
+                <i class="fas fa-pencil-alt"></i>
+              </button>
+            </div>
+          </div>
+          <div class="action-buttons">
+            <button class="btn-plus" data-index="${idx}" data-delta="1">+1 Entrada</button>
+            <button class="btn-minus" data-index="${idx}" data-delta="-1">-1 Saída</button>
+          </div>
+        </div>
+      `;
+    });
+    estoqueDiv.innerHTML = html;
+
+    document.querySelectorAll('.btn-plus, .btn-minus').forEach(btn => {
+      btn.removeEventListener('click', manipularBotaoDelta);
+      btn.addEventListener('click', manipularBotaoDelta);
+    });
+    document.querySelectorAll('.edit-qty-icon').forEach(icon => {
+      icon.removeEventListener('click', manipularLapis);
+      icon.addEventListener('click', manipularLapis);
+    });
+  }
+
+  function manipularBotaoDelta(event) {
+    const btn = event.currentTarget;
+    const index = parseInt(btn.getAttribute('data-index'));
+    const delta = parseInt(btn.getAttribute('data-delta'));
+    if (isNaN(index) || isNaN(delta)) return;
+    alterarQuantidade(index, delta, true);
+  }
+
+  function manipularLapis(event) {
+    event.stopPropagation();
+    const btn = event.currentTarget;
+    const index = parseInt(btn.getAttribute('data-index'));
+    if (!isNaN(index)) abrirModalEdicao(index);
+  }
+
+  function renderizarHistorico() {
+    if (!historicoDiv) return;
+    if (historico.length === 0) {
+      historicoDiv.innerHTML = `<div style="text-align:center; padding:2rem; background:#f9f9fc; border-radius: 24px;">📭 Nenhum movimento registrado.</div>`;
+      return;
+    }
+    let histHtml = '';
+    historico.forEach(entry => {
+      histHtml += `
+        <div class="history-item">
+          <span class="history-type">${entry.tipo.toUpperCase()}</span> · <strong>${escapeHtml(entry.nome)}</strong> (${entry.qtd} unidade${entry.qtd !== 1 ? 's' : ''})
+          <small><i class="far fa-calendar-alt"></i> ${entry.data}</small>
+        </div>
+      `;
+    });
+    historicoDiv.innerHTML = histHtml;
+  }
+
+  function adicionarProdutoManual() {
+    let nome = nomeInput.value.trim();
+    let qtd = parseInt(qtdInput.value);
+    let categoria = catSelect.value;
+
+    if (!nome) {
+      alert('⚠️ Informe o nome do produto');
+      return;
+    }
+    if (isNaN(qtd) || qtd <= 0) {
+      alert('⚠️ Quantidade deve ser maior que zero');
+      return;
+    }
+
+    const indexExistente = estoque.findIndex(p => p.nome.toLowerCase() === nome.toLowerCase());
+    if (indexExistente !== -1) {
+      estoque[indexExistente].qtd += qtd;
+      if (categoria) estoque[indexExistente].categoria = categoria;
+      adicionarHistorico('Entrada', estoque[indexExistente].nome, qtd);
+    } else {
+      estoque.push({
+        nome: nome,
+        qtd: qtd,
+        categoria: categoria || 'Sem categoria'
+      });
+      adicionarHistorico('Entrada', nome, qtd);
+    }
+    salvarDados();
+    limparFormulario(false);
+    renderizarEstoque();
+    renderizarHistorico();
+    abrirTab(1);
+  }
+
+  function limparFormulario(mostrarAlertaLeve = true) {
+    nomeInput.value = '';
+    qtdInput.value = '1';
+    catSelect.selectedIndex = 8; // "Papelaria e Escritório" é o padrão (posição 8)
+    if (mostrarAlertaLeve) alert("🧹 Campos limpos!");
+  }
+
+  function abrirTab(index) {
+    tabsBtns.forEach((btn, i) => {
+      if (i === index) btn.classList.add('active');
+      else btn.classList.remove('active');
+    });
+    panels.forEach((panel, i) => {
+      if (i === index) panel.classList.add('active-panel');
+      else panel.classList.remove('active-panel');
+    });
+    if (index === 1) renderizarEstoque();
+    if (index === 2) renderizarHistorico();
+  }
+
+  function escapeHtml(str) {
+    if (!str) return '';
+    return str.replace(/[&<>]/g, function(m) {
+      if (m === '&') return '&amp;';
+      if (m === '<') return '&lt;';
+      if (m === '>') return '&gt;';
+      return m;
+    });
+  }
+
+  // EVENTOS
+  btnAdicionar.addEventListener('click', adicionarProdutoManual);
+  btnLimpar.addEventListener('click', () => limparFormulario(true));
+  btnLimparHistorico.addEventListener('click', limparHistorico);
+  btnCompartilharHistorico.addEventListener('click', compartilharHistorico);
+  confirmarBtn.addEventListener('click', confirmarSaidaModal);
+  cancelarBtn.addEventListener('click', fecharModal);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) fecharModal();
+  });
+
+  tabsBtns.forEach((btn, idx) => {
+    btn.addEventListener('click', () => abrirTab(idx));
+  });
+
+  function init() {
+    renderizarEstoque();
+    renderizarHistorico();
+  }
+  init();
+</script>
+</body>
+</html>
