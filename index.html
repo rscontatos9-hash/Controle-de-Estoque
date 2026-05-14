@@ -172,7 +172,7 @@
     .btn-clear-history:hover {
       background: #dc2626;
     }
-    .btn-share-history {
+    .btn-copy-history {
       background: #3b82f6;
       color: white;
       border: none;
@@ -184,16 +184,66 @@
       transition: 0.2s;
       font-size: 0.85rem;
     }
-    .btn-share-history:hover {
+    .btn-copy-history:hover {
       background: #2563eb;
+    }
+
+    /* Categoria agrupada com seta e lixeira */
+    .category-group {
+      margin-bottom: 1.5rem;
+    }
+    .category-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #e6f0fa;
+      padding: 0.5rem 1rem;
+      border-radius: 40px;
+      margin-bottom: 0.8rem;
+      font-weight: 700;
+      color: #1e4a76;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .category-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .category-left i.toggle-icon {
+      font-size: 0.75rem;
+      transition: transform 0.2s;
+    }
+    .delete-category {
+      background: none;
+      border: none;
+      color: #b91c1c;
+      cursor: pointer;
+      font-size: 0.9rem;
+      padding: 4px 8px;
+      border-radius: 30px;
+      transition: 0.1s;
+    }
+    .delete-category:hover {
+      background: #fee2e2;
+    }
+    .category-products {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .category-products.collapsed {
+      display: none;
     }
 
     .stock-card {
       background: #fefefe;
       border: 1px solid #e2e8f0;
       border-radius: 20px;
-      padding: 1rem 1.2rem;
-      margin-bottom: 1rem;
+      padding: 0.6rem 0.8rem;
       box-shadow: 0 1px 3px rgba(0,0,0,0.03);
     }
 
@@ -202,19 +252,19 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      margin-bottom: 8px;
+      margin-bottom: 4px;
     }
 
     .product-name {
-      font-size: 1.1rem;
+      font-size: 0.95rem;
       font-weight: 700;
       color: #0f172a;
     }
 
     .stock-badge {
-      font-size: 0.7rem;
+      font-size: 0.6rem;
       font-weight: 800;
-      padding: 4px 12px;
+      padding: 2px 8px;
       border-radius: 40px;
       background: #dcfce7;
       color: #166534;
@@ -231,22 +281,22 @@
       flex-wrap: wrap;
       align-items: baseline;
       gap: 1rem;
-      margin: 10px 0 8px;
-      font-size: 0.85rem;
+      margin: 6px 0 4px;
+      font-size: 0.8rem;
       color: #334155;
     }
 
     .qty-wrapper {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       background: #f1f5f9;
-      padding: 4px 12px;
+      padding: 2px 8px;
       border-radius: 40px;
     }
     .qty-number {
       font-weight: 800;
-      font-size: 1rem;
+      font-size: 0.9rem;
       color: #0f3b2c;
     }
     .edit-qty-icon {
@@ -254,43 +304,61 @@
       border: none;
       color: #3b82f6;
       cursor: pointer;
-      font-size: 0.9rem;
-      padding: 4px;
+      font-size: 0.75rem;
+      padding: 2px;
       border-radius: 30px;
       transition: 0.1s;
     }
     .edit-qty-icon:hover {
       background: #e2e8f0;
-      transform: scale(1.05);
     }
 
+    /* Botões de ação ainda menores */
     .action-buttons {
       display: flex;
-      gap: 12px;
-      margin-top: 12px;
+      gap: 6px;
+      margin-top: 6px;
     }
     .btn-plus {
-      background: #2c7a4d;
-      border: none;
-      padding: 8px;
-      border-radius: 40px;
-      font-weight: bold;
-      color: white;
-      flex: 1;
+      background: #e6f4ea;
+      border: 1px solid #2c7a4d;
+      padding: 2px 8px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.7rem;
+      color: #1f6840;
       cursor: pointer;
+      flex: 1;
+      transition: 0.1s;
     }
     .btn-minus {
-      background: #dc2626;
-      border: none;
-      padding: 8px;
-      border-radius: 40px;
-      font-weight: bold;
-      color: white;
-      flex: 1;
+      background: #fee2e2;
+      border: 1px solid #dc2626;
+      padding: 2px 8px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.7rem;
+      color: #b91c1c;
       cursor: pointer;
+      flex: 1;
+      transition: 0.1s;
+    }
+    .edit-qty-icon.action-abater {
+      background: #f1f5f9;
+      border: 1px solid #94a3b8;
+      padding: 2px 8px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.7rem;
+      color: #334155;
+      flex: 1;
+      text-align: center;
+    }
+    .edit-qty-icon.action-abater:hover {
+      background: #e2e8f0;
     }
     .btn-plus:hover, .btn-minus:hover {
-      filter: brightness(0.96);
+      filter: brightness(0.95);
     }
 
     .history-list {
@@ -401,7 +469,6 @@
     </div>
     <div class="form-group">
       <label><i class="fas fa-folder"></i> Categoria</label>
-      <!-- Select com todas as categorias solicitadas -->
       <select id="categoriaProduto">
         <option value="Limpeza e Higiene">Limpeza e Higiene</option>
         <option value="Saúde e Farmácia">Saúde e Farmácia</option>
@@ -427,13 +494,13 @@
   </div>
 
   <div class="panel" data-panel="1">
-    <div id="estoqueContainer" style="display: flex; flex-direction: column; gap: 12px;"></div>
+    <div id="estoqueContainer" style="display: flex; flex-direction: column; gap: 8px;"></div>
   </div>
 
   <div class="panel" data-panel="2">
     <div class="history-header-buttons">
       <button id="btnLimparHistorico" class="btn-clear-history"><i class="fas fa-trash-alt"></i> Limpar Histórico</button>
-      <button id="btnCompartilharHistorico" class="btn-share-history"><i class="fas fa-share-alt"></i> Compartilhar</button>
+      <button id="btnCopiarHistorico" class="btn-copy-history"><i class="fas fa-copy"></i> Copiar Histórico</button>
     </div>
     <div id="historicoContainer" class="history-list"></div>
   </div>
@@ -464,7 +531,7 @@
   const btnAdicionar = document.getElementById('btnAdicionar');
   const btnLimpar = document.getElementById('btnLimparCampos');
   const btnLimparHistorico = document.getElementById('btnLimparHistorico');
-  const btnCompartilharHistorico = document.getElementById('btnCompartilharHistorico');
+  const btnCopiarHistorico = document.getElementById('btnCopiarHistorico');
   const estoqueDiv = document.getElementById('estoqueContainer');
   const historicoDiv = document.getElementById('historicoContainer');
 
@@ -480,6 +547,9 @@
   const tabsBtns = document.querySelectorAll('.tab-btn');
   const panels = document.querySelectorAll('.panel');
 
+  // Estado de expansão das categorias (inicialmente todas expandidas)
+  let expandedCategories = {};
+
   function salvarDados() {
     localStorage.setItem('estoque_simples', JSON.stringify(estoque));
     localStorage.setItem('historico_simples', JSON.stringify(historico));
@@ -490,6 +560,17 @@
       tipo: tipo,
       nome: nome,
       qtd: qtd,
+      data: new Date().toLocaleString('pt-BR')
+    });
+    if (historico.length > 200) historico.pop();
+    salvarDados();
+  }
+
+  function adicionarHistoricoCategoriaRemovida(categoria, quantidadeProdutos) {
+    historico.unshift({
+      tipo: 'REMOÇÃO EM MASSA',
+      nome: `Categoria "${categoria}" removida com ${quantidadeProdutos} produto(s)`,
+      qtd: quantidadeProdutos,
       data: new Date().toLocaleString('pt-BR')
     });
     if (historico.length > 200) historico.pop();
@@ -521,11 +602,51 @@
     return true;
   }
 
+  function excluirCategoria(categoria) {
+    const produtosDaCategoria = estoque.filter(p => (p.categoria || 'Sem categoria') === categoria);
+    if (produtosDaCategoria.length === 0) return;
+
+    const confirmado = confirm(`⚠️ ATENÇÃO: Isso removerá permanentemente TODOS os ${produtosDaCategoria.length} produto(s) da categoria "${categoria}". Esta ação não pode ser desfeita. Deseja continuar?`);
+    if (!confirmado) return;
+
+    const novoEstoque = estoque.filter(p => (p.categoria || 'Sem categoria') !== categoria);
+    const removidos = estoque.length - novoEstoque.length;
+    estoque = novoEstoque;
+    adicionarHistoricoCategoriaRemovida(categoria, removidos);
+    salvarDados();
+    renderizarEstoque();
+    renderizarHistorico();
+    alert(`✅ Categoria "${categoria}" removida com ${removidos} produto(s).`);
+  }
+
+  function toggleCategory(catName) {
+    const productsDiv = document.getElementById(`cat-products-${catName.replace(/\s/g, '-')}`);
+    const icon = document.getElementById(`cat-icon-${catName.replace(/\s/g, '-')}`);
+    if (productsDiv) {
+      const isCollapsed = productsDiv.classList.contains('collapsed');
+      if (isCollapsed) {
+        productsDiv.classList.remove('collapsed');
+        if (icon) {
+          icon.classList.remove('fa-chevron-right');
+          icon.classList.add('fa-chevron-down');
+        }
+        expandedCategories[catName] = true;
+      } else {
+        productsDiv.classList.add('collapsed');
+        if (icon) {
+          icon.classList.remove('fa-chevron-down');
+          icon.classList.add('fa-chevron-right');
+        }
+        expandedCategories[catName] = false;
+      }
+    }
+  }
+
   function abrirModalEdicao(index) {
     const produto = estoque[index];
     if (!produto) return;
     produtoIndexAtual = index;
-    modalProdutoNome.innerText = `${produto.nome} (estoque atual: ${produto.qtd})`;
+    modalProdutoNome.innerText = `${produto.nome} (estoque atual: ${formatarNumero(produto.qtd)})`;
     modalQuantidade.value = 1;
     modal.classList.add('active');
   }
@@ -550,11 +671,11 @@
     }
 
     if (produto.qtd - qtdRemover < 0) {
-      alert(`❌ Não é possível retirar ${qtdRemover} unidades. Estoque atual é ${produto.qtd}.`);
+      alert(`❌ Não é possível retirar ${qtdRemover} unidades. Estoque atual é ${formatarNumero(produto.qtd)}.`);
       return;
     }
 
-    const confirmado = confirm(`⚠️ CONFIRMAR SAÍDA: Retirar ${qtdRemover} unidade(s) de "${produto.nome}"?\nEstoque passará de ${produto.qtd} para ${produto.qtd - qtdRemover}.`);
+    const confirmado = confirm(`⚠️ CONFIRMAR SAÍDA: Retirar ${qtdRemover} unidade(s) de "${produto.nome}"?\nEstoque passará de ${formatarNumero(produto.qtd)} para ${formatarNumero(produto.qtd - qtdRemover)}.`);
     if (!confirmado) return;
 
     produto.qtd -= qtdRemover;
@@ -579,38 +700,28 @@
     }
   }
 
-  function compartilharHistorico() {
+  function copiarHistorico() {
     if (historico.length === 0) {
-      alert("Nenhum movimento para compartilhar.");
+      alert("Nenhum movimento para copiar.");
       return;
     }
     let texto = "📋 HISTÓRICO DE MOVIMENTAÇÕES\n\n";
     historico.forEach(item => {
       texto += `${item.tipo.toUpperCase()} - ${item.nome} (${item.qtd} unidade${item.qtd !== 1 ? 's' : ''}) em ${item.data}\n`;
     });
-    // Tentar usar Web Share API
-    if (navigator.share) {
-      navigator.share({
-        title: 'Meu Estoque - Histórico',
-        text: texto
-      }).catch(err => {
-        if (err.name !== 'AbortError') {
-          copiarTexto(texto);
-        }
-      });
-    } else {
-      copiarTexto(texto);
-    }
-  }
-
-  function copiarTexto(texto) {
     navigator.clipboard.writeText(texto).then(() => {
-      alert("✅ Histórico copiado para a área de transferência! Você pode colar em qualquer lugar.");
+      alert("✅ Histórico copiado para a área de transferência!");
     }).catch(() => {
       alert("❌ Não foi possível copiar. Tente manualmente.");
     });
   }
 
+  function formatarNumero(num) {
+    if (isNaN(num)) return '0';
+    return num.toLocaleString('pt-BR');
+  }
+
+  // ========== RENDERIZAÇÃO AGRUPADA POR CATEGORIA COM SETA E LIXEIRA ==========
   function renderizarEstoque() {
     if (!estoqueDiv) return;
     if (estoque.length === 0) {
@@ -618,44 +729,88 @@
       return;
     }
 
-    let html = '';
+    const grouped = {};
     estoque.forEach((prod, idx) => {
-      const quantidade = prod.qtd;
-      const temEstoque = quantidade > 0;
-      const badgeClass = temEstoque ? 'stock-badge' : 'stock-badge out';
-      const badgeTexto = temEstoque ? '✅ EM ESTOQUE' : '❌ FORA DE ESTOQUE';
+      const cat = prod.categoria || 'Sem categoria';
+      if (!grouped[cat]) grouped[cat] = [];
+      grouped[cat].push({ ...prod, originalIndex: idx });
+    });
 
-      html += `
-        <div class="stock-card">
-          <div class="product-header">
-            <span class="product-name">${escapeHtml(prod.nome)}</span>
-            <span class="${badgeClass}">${badgeTexto}</span>
-          </div>
-          <div class="product-detail">
-            <span><i class="fas fa-folder-open"></i> ${escapeHtml(prod.categoria) || 'Sem categoria'}</span>
-            <div class="qty-wrapper">
-              <i class="fas fa-box"></i> <span class="qty-number">${quantidade}</span> un.
-              <button class="edit-qty-icon" data-index="${idx}" title="Editar saída (abate personalizado)">
-                <i class="fas fa-pencil-alt"></i>
-              </button>
+    let html = '';
+    const sortedCategories = Object.keys(grouped).sort((a, b) => a.localeCompare(b));
+
+    for (const cat of sortedCategories) {
+      const produtos = grouped[cat];
+      // Define estado padrão como expandido se nunca foi definido
+      if (expandedCategories[cat] === undefined) {
+        expandedCategories[cat] = true;
+      }
+      const isExpanded = expandedCategories[cat];
+      const iconClass = isExpanded ? 'fa-chevron-down' : 'fa-chevron-right';
+      const collapsedClass = isExpanded ? '' : 'collapsed';
+      const catId = cat.replace(/\s/g, '-');
+
+      html += `<div class="category-group" data-categoria="${escapeHtml(cat)}">`;
+      html += `<div class="category-header">`;
+      html += `<div class="category-left" data-categoria-toggle="${escapeHtml(cat)}">`;
+      html += `<i class="fas ${iconClass} toggle-icon" id="cat-icon-${catId}"></i>`;
+      html += `<i class="fas fa-folder-open"></i> ${escapeHtml(cat)} (${produtos.length})`;
+      html += `</div>`;
+      html += `<button class="delete-category" data-categoria="${escapeHtml(cat)}" title="Excluir categoria e todos os produtos"><i class="fas fa-trash-alt"></i></button>`;
+      html += `</div>`;
+      html += `<div class="category-products ${collapsedClass}" id="cat-products-${catId}">`;
+
+      produtos.forEach(prod => {
+        const quantidade = prod.qtd;
+        const temEstoque = quantidade > 0;
+        const badgeClass = temEstoque ? 'stock-badge' : 'stock-badge out';
+        const badgeTexto = temEstoque ? '✅ EM ESTOQUE' : '❌ FORA DE ESTOQUE';
+        const idxReal = prod.originalIndex;
+
+        html += `
+          <div class="stock-card">
+            <div class="product-header">
+              <span class="product-name">${escapeHtml(prod.nome)}</span>
+              <span class="${badgeClass}">${badgeTexto}</span>
+            </div>
+            <div class="product-detail">
+              <div class="qty-wrapper">
+                <i class="fas fa-box"></i> <span class="qty-number">${formatarNumero(quantidade)}</span> un.
+              </div>
+            </div>
+            <div class="action-buttons">
+              <button class="btn-plus" data-index="${idxReal}" data-delta="1">+1 Entrada</button>
+              <button class="btn-minus" data-index="${idxReal}" data-delta="-1">-1 Saída</button>
+              <button class="edit-qty-icon action-abater" data-index="${idxReal}" title="Abater quantidade específica"><i class="fas fa-pencil-alt"></i> Abater</button>
             </div>
           </div>
-          <div class="action-buttons">
-            <button class="btn-plus" data-index="${idx}" data-delta="1">+1 Entrada</button>
-            <button class="btn-minus" data-index="${idx}" data-delta="-1">-1 Saída</button>
-          </div>
-        </div>
-      `;
-    });
+        `;
+      });
+
+      html += `</div></div>`;
+    }
+
     estoqueDiv.innerHTML = html;
 
+    // Eventos para botões de +1/-1
     document.querySelectorAll('.btn-plus, .btn-minus').forEach(btn => {
       btn.removeEventListener('click', manipularBotaoDelta);
       btn.addEventListener('click', manipularBotaoDelta);
     });
-    document.querySelectorAll('.edit-qty-icon').forEach(icon => {
+    // Eventos para botão abater
+    document.querySelectorAll('.edit-qty-icon.action-abater').forEach(icon => {
       icon.removeEventListener('click', manipularLapis);
       icon.addEventListener('click', manipularLapis);
+    });
+    // Eventos para botão excluir categoria
+    document.querySelectorAll('.delete-category').forEach(btn => {
+      btn.removeEventListener('click', manipularExcluirCategoria);
+      btn.addEventListener('click', manipularExcluirCategoria);
+    });
+    // Eventos para toggle das categorias (clicar na seta/nome)
+    document.querySelectorAll('.category-left').forEach(el => {
+      el.removeEventListener('click', manipularToggleCategoria);
+      el.addEventListener('click', manipularToggleCategoria);
     });
   }
 
@@ -672,6 +827,20 @@
     const btn = event.currentTarget;
     const index = parseInt(btn.getAttribute('data-index'));
     if (!isNaN(index)) abrirModalEdicao(index);
+  }
+
+  function manipularExcluirCategoria(event) {
+    event.stopPropagation();
+    const btn = event.currentTarget;
+    const categoria = btn.getAttribute('data-categoria');
+    if (categoria) excluirCategoria(categoria);
+  }
+
+  function manipularToggleCategoria(event) {
+    event.stopPropagation();
+    const target = event.currentTarget;
+    const categoria = target.getAttribute('data-categoria-toggle');
+    if (categoria) toggleCategory(categoria);
   }
 
   function renderizarHistorico() {
@@ -729,7 +898,7 @@
   function limparFormulario(mostrarAlertaLeve = true) {
     nomeInput.value = '';
     qtdInput.value = '1';
-    catSelect.selectedIndex = 8; // "Papelaria e Escritório" é o padrão (posição 8)
+    catSelect.selectedIndex = 8;
     if (mostrarAlertaLeve) alert("🧹 Campos limpos!");
   }
 
@@ -760,7 +929,7 @@
   btnAdicionar.addEventListener('click', adicionarProdutoManual);
   btnLimpar.addEventListener('click', () => limparFormulario(true));
   btnLimparHistorico.addEventListener('click', limparHistorico);
-  btnCompartilharHistorico.addEventListener('click', compartilharHistorico);
+  btnCopiarHistorico.addEventListener('click', copiarHistorico);
   confirmarBtn.addEventListener('click', confirmarSaidaModal);
   cancelarBtn.addEventListener('click', fecharModal);
   modal.addEventListener('click', (e) => {
